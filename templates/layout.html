@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }} | Inventory Pulse</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="page-shell">
+      <nav class="navbar" aria-label="Primary navigation">
+        <a class="brand" href="{{ url_for('index') }}">
+          <span class="brand-mark">IP</span>
+          <span>
+            <strong>Inventory Pulse</strong>
+            <small>Stock clarity at a glance</small>
+          </span>
+        </a>
+
+        <div class="nav-links">
+          <a class="{{ 'active' if request.endpoint == 'index' else '' }}" href="{{ url_for('index') }}">
+            All Inventory
+          </a>
+          <a class="{{ 'active alert-link' if request.endpoint == 'low_stock' else 'alert-link' }}" href="{{ url_for('low_stock') }}">
+            Low Stock Alerts
+            {% if low_stock_count is defined and low_stock_count > 0 %}
+              <span>{{ low_stock_count }}</span>
+            {% endif %}
+          </a>
+        </div>
+      </nav>
+
+      <main>
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </body>
+</html>

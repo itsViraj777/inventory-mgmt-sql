@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Warehouse overview</p>
+      <h1>All Inventory</h1>
+      <p class="hero-copy">
+        Monitor every product, spot supply pressure early, and keep shelves ready
+        without touching the database by hand.
+      </p>
+    </div>
+    <div class="metric-card">
+      <span class="metric-value">{{ products|length }}</span>
+      <span class="metric-label">Tracked products</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-heading">
+      <h2>Current Stock</h2>
+      <p>{{ low_stock_count }} item{{ '' if low_stock_count == 1 else 's' }} need attention.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Reorder Point</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for product in products %}
+            {% set is_low = product.quantity <= product.reorder_level %}
+            <tr class="{{ 'is-low' if is_low else '' }}">
+              <td data-label="Product">
+                <strong>{{ product.name }}</strong>
+              </td>
+              <td data-label="Quantity">{{ product.quantity }}</td>
+              <td data-label="Reorder Point">{{ product.reorder_level }}</td>
+              <td data-label="Status">
+                {% if is_low %}
+                  <span class="badge warning">Reorder now</span>
+                {% else %}
+                  <span class="badge healthy">Healthy</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

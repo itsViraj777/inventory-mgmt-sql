@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  <section class="hero alert-hero">
+    <div>
+      <p class="eyebrow">Attention queue</p>
+      <h1>Low Stock Alerts</h1>
+      <p class="hero-copy">
+        These products are at or below their reorder point and should be
+        replenished before they become stockouts.
+      </p>
+    </div>
+    <div class="metric-card danger">
+      <span class="metric-value">{{ products|length }}</span>
+      <span class="metric-label">Need reorder</span>
+    </div>
+  </section>
+
+  <section class="product-grid" aria-label="Low stock product cards">
+    {% for product in products %}
+      <article class="product-card is-low">
+        <div class="card-topline">
+          <span class="badge warning">Reorder now</span>
+          <span class="stock-gap">
+            {{ product.reorder_level - product.quantity }} below target
+          </span>
+        </div>
+        <h2>{{ product.name }}</h2>
+        <dl>
+          <div>
+            <dt>Quantity</dt>
+            <dd>{{ product.quantity }}</dd>
+          </div>
+          <div>
+            <dt>Reorder point</dt>
+            <dd>{{ product.reorder_level }}</dd>
+          </div>
+        </dl>
+      </article>
+    {% else %}
+      <article class="empty-state">
+        <h2>No low-stock alerts</h2>
+        <p>Every product is currently above its reorder point.</p>
+      </article>
+    {% endfor %}
+  </section>
+{% endblock %}
